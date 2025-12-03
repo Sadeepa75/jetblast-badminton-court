@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JetBlast Badminton Court - Premium Badminton Facilities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="icon/logo.jpg" />
+    <style>
+        :root {
+            --primary-green: #2F5E3D;
+            --light-green: #4a7d59;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #000000;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --nav-green: #000000;
+            --facilities-bg: #ffffff;
+            --gallery-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--nav-green);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .logo-img {
+            height: 90px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            position: relative;
+            flex: 2;
+            justify-content: center;
+        }
+
+        .nav-item {
+            margin: 0 1.2rem;
+            position: relative;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+
+        .nav-link:hover {
+            color: var(--light-green);
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover i {
+            color: var(--light-green);
+        }
+
+        .social-icons-container {
+            display: flex;
+            justify-content: flex-end;
+            flex: 1;
+        }
+
+        .social-icons {
+            display: flex;
+        }
+
+        .social-icon {
+            color: var(--white);
+            margin-left: 1.5rem;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            color: var(--light-green);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        /* Contact Numbers in Navigation */
+        .contact-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            padding: 1rem;
+            min-width: 200px;
+            z-index: 1000;
+        }
+
+        .contact-dropdown.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .contact-dropdown .number-item {
+            display: flex;
+            align-items: center;
+            margin: 0.8rem 0;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .contact-dropdown .number-item i {
+            color: var(--primary-green);
+            margin-right: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Slider */
+        .slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .slide-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            margin: 0 5px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--white);
+            transform: scale(1.3);
+        }
+
+        /* Abstract Geometric Background Pattern */
+        .geometric-bg {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .geometric-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--white);
+            background-image: 
+                linear-gradient(30deg, #f0f0f0 12%, transparent 12.5%, transparent 87%, #f0f0f0 87.5%, #f0f0f0),
+                linear-gradient(150deg, #f0f0f0 12%, transparent 12.5%, transparent 87%, #f0f0f0 87.5%, #f0f0f0),
+                linear-gradient(30deg, #f0f0f0 12%, transparent 12.5%, transparent 87%, #f0f0f0 87.5%, #f0f0f0),
+                linear-gradient(150deg, #f0f0f0 12%, transparent 12.5%, transparent 87%, #f0f0f0 87.5%, #f0f0f0),
+                linear-gradient(60deg, rgba(240,240,240,0.5) 25%, transparent 25.5%, transparent 75%, rgba(240,240,240,0.5) 75%, rgba(240,240,240,0.5)),
+                linear-gradient(60deg, rgba(240,240,240,0.5) 25%, transparent 25.5%, transparent 75%, rgba(240,240,240,0.5) 75%, rgba(240,240,240,0.5));
+            background-size: 80px 140px;
+            background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        /* Features Section with geometric background */
+        .features {
+            padding: 5rem 5%;
+            position: relative;
+            background-color: var(--facilities-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-green);
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(47, 94, 61, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-img img {
+            transform: scale(1.1);
+        }
+
+        .feature-content {
+            padding: 1.5rem;
+        }
+
+        .feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+        }
+
+        /* About Section - MODIFIED */
+        .about {
+            padding: 5rem 5%;
+            background: var(--white);
+            position: relative;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: stretch; /* Changed to stretch for equal height */
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Added shadow */
+            height: 100%; /* Make image container same height as content */
+            display: flex; /* Added for proper image sizing */
+            align-items: center; /* Center image vertically */
+            position: relative;
+        }
+
+        .about-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .about-slide.active {
+            opacity: 1;
+        }
+
+        .about-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-slider-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 10;
+        }
+
+        .about-dot {
+            width: 10px;
+            height: 10px;
+            margin: 0 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .about-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Gallery Section with geometric background - MODIFIED */
+        .gallery {
+            padding: 5rem 5%;
+            position: relative;
+            background-color: var(--gallery-bg);
+        }
+
+        .gallery-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 0.7rem 1.5rem;
+            margin: 0 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 280px; /* Increased height to accommodate caption */
+            position: relative;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            background: var(--white);
+            border: 1px solid rgba(47, 94, 61, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-img {
+            height: 220px; /* Set fixed height for image */
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-caption {
+            padding: 10px 15px;
+            background: var(--white);
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Footer Styles */
+        .footer {
+            background:  #2F5E3D;
+            color: white;
+            padding: 40px 20px 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-brand h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .footer-brand h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .footer-brand p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+        
+        .footer-social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: white;
+            border-radius: 50%;
+            color: #1a2a57;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social-icons a:hover {
+            background-color: white;
+            transform: translateY(-3px);
+        }
+        
+        .footer-section h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            color: white;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .contact-info span {
+            color: #e0e0e0;
+            line-height: 1.5;
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #e0e0e0;
+            font-size: 14px;
+        }
+        
+        .footer-bottom a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive adjustments for footer */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .footer-brand, .footer-section {
+                text-align: center;
+            }
+            
+            .footer-section h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-social-icons {
+                justify-content: center;
+            }
+        }
+
+        /* Spacer for better visual separation */
+        .spacer {
+            height: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .nav-menu {
+                margin: 0;
+            }
+            
+            .nav-item {
+                margin: 0 0.8rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .slide-content h2 {
+                font-size: 2.8rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.2rem;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                max-width: 500px;
+                margin: 0 auto;
+                height: 400px; /* Set fixed height on mobile */
+            }
+        }
+
+        @media (max-width: 868px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 90px;
+                gap: 0;
+                flex-direction: column;
+                background: var(--nav-green);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 2rem 0;
+                z-index: 999;
+            }
+            
+            .nav-item {
+                margin: 1.2rem 0;
+            }
+            
+            .social-icons {
+                margin: 1rem auto 0;
+                justify-content: center;
+            }
+            
+            .social-icon {
+                margin: 0 0.8rem;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+            
+            .contact-dropdown {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 200px;
+            }
+
+            /* Adjust layout for mobile */
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .logo-container {
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+            
+            .social-icons-container {
+                justify-content: center;
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1rem;
+            }
+            
+            .logo-img {
+                height: 70px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .gallery-item {
+                height: 250px;
+            }
+            
+            .gallery-img {
+                height: 190px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .slide-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .logo-img {
+                height: 60px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="pic/Logo.png" alt="JetBlast Badminton Court" class="logo-img">
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#slider" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="#facilities" class="nav-link"><i class="fas fa-dumbbell"></i> Facilities</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li class="nav-item"><a href="#gallery" class="nav-link"><i class="fas fa-images"></i> Gallery</a></li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link contact-trigger"><i class="fas fa-phone"></i> Contact</a>
+                    <div class="contact-dropdown">
+                        <div class="number-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0781821959</span>
+                        </div>
+                        <div class="number-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0718589929</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="social-icons-container">
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/17NfVTyfMg/?mibextid=wwXIfr" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/jetblastbadminton?igsh=MW83c2V6dms4dGZyMQ==" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@jetblast26?_r=1&_t=ZS-91l1gdE9cW2" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://maps.app.goo.gl/cDTm2NNQW6A6ArF28?g_st=ipc" class="social-icon"><i class="fas fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Slider -->
+    <section id="slider" class="slider">
+        <div class="slide active" style="background-image: url('badminton/smadh.jpg');">
+            <div class="slide-content">
+                <h2>Smash Your Limits</h2>
+                <p>Experience premium badminton courts designed for champions</p>
+                <a href="#" class="btn">Book Now</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('badminton/pro\ badminton.jpg');">
+            <div class="slide-content">
+                <h2>Play Like a Pro</h2>
+                <p>World-class facilities for players of all skill levels</p>
+                <a href="#" class="btn">Our Facilities</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('badminton/join.jpg');">
+            <div class="slide-content">
+                <h2>Join Our Community</h2>
+                <p>Become part of a thriving badminton community</p>
+                <a href="#" class="btn">Membership</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('badminton/photo1.jpg');">
+            <div class="slide-content">
+                <h2>Premium Equipment</h2>
+                <p>Rent top-quality rackets and equipment</p>
+                <a href="#" class="btn">Rent Equipment</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('badminton/event.jpg');">
+            <div class="slide-content">
+                <h2>Tournaments & Events</h2>
+                <p>Participate in exciting competitions and social events</p>
+                <a href="#" class="btn">View Events</a>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+            <span class="dot" data-slide="4"></span>
+        </div>
+    </section>
+
+    <!-- Features Section with geometric background -->
+    <section id="facilities" class="features geometric-bg">
+        <div class="section-title">
+            <h2>Our Facilities</h2>
+        </div>
+        <div class="features-container">
+            <div class="feature-card" onclick="window.location.href='store.html'">
+                <div class="feature-img">
+                    <img src="badminton/photo2.jpg" alt="Professional Courts">
+                </div>
+                <div class="feature-content">
+                    <h3>Badminton Store</h3>
+                    <p>Our 10 international standard courts feature professional lighting and sprung flooring for optimal play.</p>
+                </div>
+            </div>
+            <div class="feature-card" onclick="window.location.href='gallery.html'">
+                <div class="feature-img">
+                    <img src="badminton/cutting.jpg" alt="Equipment Rental">
+                </div>
+                <div class="feature-content">
+                    <h3>Cutting And Blinding</h3>
+                    <p>High-quality rackets, shuttlecocks, and other equipment available for rent at affordable rates.</p>
+                </div>
+            </div>
+            <div class="feature-card" onclick="window.location.href='index.html'">
+                <div class="feature-img">
+                    <img src="pic/coaching background.webp" alt="Coaching Services">
+                </div>
+                <div class="feature-content">
+                    <h3>Coaching Services</h3>
+                    <p>Learn from certified coaches with programs for beginners to advanced players of all ages.</p>
+                </div>
+            </div>
+            <div class="feature-card" onclick="window.location.href='qr.html'">
+                <div class="feature-img">
+                    <img src="pic/qr.jpg" alt="Tournament Facilities">
+                </div>
+                <div class="feature-content">
+                    <h3>QR Payment</h3>
+                    <p>Host your tournaments with our professional-grade facilities and equipment.</p>
+                </div>
+            </div>
+            <div class="feature-card" onclick="window.location.href='wash.html'">
+                <div class="feature-img">
+                    <img src="pic/washroom.jpg" alt="Tournament Facilities">
+                </div>
+                <div class="feature-content">
+                    <h3>Sanitary Facilities</h3>
+                    <p>Host your tournaments with our professional-grade facilities and equipment.</p>
+                </div>
+            </div>
+            <div class="feature-card" onclick="window.location.href='rent.html'">
+                <div class="feature-img">
+                    <img src="pic/rent.jpg" alt="Tournament Facilities">
+                </div>
+                <div class="feature-content">
+                    <h3>Equipment Rental</h3>
+                    <p>Host your tournaments with our professional-grade facilities and equipment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - MODIFIED -->
+    <section id="about" class="about">
+        <div class="section-title">
+            <h2>About Us</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-image">
+                <div class="about-slider">
+                    <div class="about-slide active">
+                        <img src="pic/about us.jpg" alt="JetBlast Badminton Court">
+                    </div>
+                    <div class="about-slide">
+                        <img src="pic/about us 2.jpg" alt="JetBlast Equipment">
+                    </div>
+                    <div class="about-slide">
+                        <img src="pic/about us 5.jpg" alt="JetBlast Coaching">
+                    </div>
+                    <div class="about-slide">
+                        <img src="pic/about us 4.jpg" alt="JetBlast Tournaments">
+                    </div>
+                    <div class="about-slider-dots">
+                        <span class="about-dot active" data-slide="0"></span>
+                        <span class="about-dot" data-slide="1"></span>
+                        <span class="about-dot" data-slide="2"></span>
+                        <span class="about-dot" data-slide="3"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <h2>Premium Badminton Experience</h2>
+                <p>JetBlast is a state-of-the-art three-court badminton stadium in Kochchikade, Negombo, open 24/7 for players who never stop loving the game. Designed with world-class PVC flooring and professional lighting, our courts provide the ideal setting for both casual rallies and competitive matches. We ensure your comfort and safety with clean washrooms, ample parking, and a secure, well-lit environment around the clock.</p>
+                <p>More than just a place to play, JetBlast is a hub for badminton enthusiasts — a space to train, compete, connect, and enjoy the sport at any hour of the day. Whether you're sharpening your skills, organizing a tournament, or simply playing for fun, JetBlast delivers the energy, quality, and community spirit to keep your game alive.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section with geometric background - MODIFIED -->
+    <section id="gallery" class="gallery geometric-bg">
+        <div class="section-title">
+            <h2>Gallery</h2>
+        </div>
+        <div class="gallery-categories">
+            <button class="category-btn active" data-category="all">Special Days</button>
+            <button class="category-btn" data-category="courts">Courts</button>
+            <button class="category-btn" data-category="equipment">Equipment</button>
+            <button class="category-btn" data-category="events">Events</button>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-item" data-category="courts" data-url="court-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/code1.jpg" alt="Court View">
+                </div>
+                <div class="gallery-caption">Professional badminton courts with international standards</div>
+            </div>
+            <div class="gallery-item" data-category="equipment" data-url="equipment-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/code2.jpeg" alt="Equipment">
+                </div>
+                <div class="gallery-caption">High-quality rackets and shuttlecocks for rent</div>
+            </div>
+            <div class="gallery-item" data-category="events" data-url="coaching-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/code3.jpg" alt="Coaching Session">
+                </div>
+                <div class="gallery-caption">Professional coaching sessions for all skill levels</div>
+            </div>
+            <div class="gallery-item" data-category="events" data-url="tournament-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/equ1.jpg" alt="Tournament">
+                </div>
+                <div class="gallery-caption">Exciting tournaments and competitive events</div>
+            </div>
+            <div class="gallery-item" data-category="courts" data-url="player-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/equ2.jpg" alt="Player Smashing">
+                </div>
+                <div class="gallery-caption">Players showcasing their skills and techniques</div>
+            </div>
+            <div class="gallery-item" data-category="courts" data-url="player-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/eve1.jpg" alt="Player Reaction">
+                </div>
+                <div class="gallery-caption">Intense moments during competitive matches</div>
+            </div>
+            <div class="gallery-item" data-category="equipment" data-url="equipment-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/eve2.jpg" alt="Rackets">
+                </div>
+                <div class="gallery-caption">Premium equipment selection for serious players</div>
+            </div>
+            <div class="gallery-item" data-category="events" data-url="event-details.html">
+                <div class="gallery-img">
+                    <img src="gallery/eve3.jpg" alt="Championship">
+                </div>
+                <div class="gallery-caption">Championship events with professional organization</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>JetBlast</h2>
+                <h3>Badminton Court</h3>
+                <p>Your premier badminton destination in the heart of the city. We offer state-of-the-art facilities, professional coaching, and a vibrant community for players of all levels.</p>
+                <div class="footer-social-icons">
+                    <a href="https://www.facebook.com/share/17NfVTyfMg/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/jetblastbadminton?igsh=MW83c2V6dms4dGZyMQ=="><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@jetblast26?_r=1&_t=ZS-91l1gdE9cW2"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://maps.app.goo.gl/cDTm2NNQW6A6ArF28?g_st=ipc"><i class="fas fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="store.html">Badminton store</a></li>
+                    <li><a href="#">Cutting & Blinding</a></li>
+                    <li><a href="index.html">Coaching Services</a></li>
+                    <li><a href="qr.html">QR Payment</a></li>
+                    <li><a href="wash.html">Wash Room</a></li>
+                    <li><a href="rent.html">Equipment Rental</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Facilities</a></li>
+                    <li><a href="#">Coaches</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+94 71 281 1977<br>Call Us Anytime</span>
+                    </li>
+                    <li>
+                        <i class="fab fa-whatsapp"></i>
+                        <span>+94 70 965 5148<br>WhatsApp Available</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>bookings@jetblast.lk<br>24h Response Time</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Boralesgamuwa<br>Western Province, Sri Lanka</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 JetBlast Badminton Court. All rights reserved. | Designed & Developed: <a href="http://sadeepa.ct.ws" target="_blank">sadeepatharindu.atwebpages.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Contact dropdown toggle
+        const contactTrigger = document.querySelector('.contact-trigger');
+        const contactDropdown = document.querySelector('.contact-dropdown');
+        
+        if (contactTrigger && contactDropdown) {
+            contactTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                contactDropdown.classList.toggle('show');
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!contactTrigger.contains(e.target) && !contactDropdown.contains(e.target)) {
+                    contactDropdown.classList.remove('show');
+                }
+            });
+        }
+
+        // Image Slider
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Auto slide
+        function startSlider() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Initialize slider
+        startSlider();
+
+        // Click on dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                showSlide(index);
+                startSlider();
+            });
+        });
+
+        // About Us Image Slider
+        const aboutSlides = document.querySelectorAll('.about-slide');
+        const aboutDots = document.querySelectorAll('.about-dot');
+        let currentAboutSlide = 0;
+        let aboutSlideInterval;
+
+        function showAboutSlide(n) {
+            aboutSlides.forEach(slide => slide.classList.remove('active'));
+            aboutDots.forEach(dot => dot.classList.remove('active'));
+            
+            currentAboutSlide = (n + aboutSlides.length) % aboutSlides.length;
+            
+            aboutSlides[currentAboutSlide].classList.add('active');
+            aboutDots[currentAboutSlide].classList.add('active');
+        }
+
+        function nextAboutSlide() {
+            showAboutSlide(currentAboutSlide + 1);
+        }
+
+        // Auto slide for about section
+        function startAboutSlider() {
+            aboutSlideInterval = setInterval(nextAboutSlide, 4000);
+        }
+
+        // Initialize about slider
+        startAboutSlider();
+
+        // Click on about dots
+        aboutDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(aboutSlideInterval);
+                showAboutSlide(index);
+                startAboutSlider();
+            });
+        });
+
+        // Sticky header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('sticky', window.scrollY > 0);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 90,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Gallery category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                
+                // Filter gallery items
+                galleryItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    
+                    if (category === 'all' || category === itemCategory) {
+                        item.style.display = 'flex';
+                        // Add animation
+                        setTimeout(() => {
+                            item.classList.add('visible');
+                        }, 50);
+                    } else {
+                        item.classList.remove('visible');
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Initialize gallery items with animation
+        function initGalleryAnimation() {
+            galleryItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, index * 100);
+            });
+        }
+        
+        // Open new page when gallery item is clicked
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const url = item.getAttribute('data-url');
+                if (url) {
+                    window.open(url, '_blank');
+                }
+            });
+        });
+        
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            initGalleryAnimation();
+        });
+    </script>
+</body>
+</html>
